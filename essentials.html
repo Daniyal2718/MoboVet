@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pet Essentials - MoboVet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="topbar container">
+      <div class="brand">
+        <div class="logo">MV</div>
+        <div>
+          <div class="site-name">MoboVet</div>
+          <div class="tag">Compassionate care for every paw</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <div class="dropdown"><a href="services.html">Services ▾</a>
+          <div class="menu">
+            <a href="emergency.html">Emergency Care</a>
+            <a href="book.html">Book an Appointment</a>
+            <a href="essentials.html">Pet Essentials</a>
+          </div>
+        </div>
+        <a href="mission.html">Our Mission</a>
+        <a href="team.html">Our Team</a>
+        <a href="about.html">About Us</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="hamburger" onclick="toggleNav()">☰</button>
+        <button class="btn ghost" id="openLoginBtn">Login</button>
+        <a class="btn" href="book.html">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="essentials">
+      <h1>Pet Essentials</h1>
+      <div class="muted">Handpicked products for dogs, cats and small pets.</div>
+      <div style="height:16px"></div>
+
+      <div class="grid-4" id="essGrid">
+        <!-- 24 cards (same pattern as earlier) -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1570112314065-1de9c4ed6c9d?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Premium Dry Dog Food</h4>
+          <p class="muted">Balanced nutrition for adult dogs; rich in protein.</p>
+          <div class="price">Rs. 4,500</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Clumping Cat Litter</h4>
+          <p class="muted">Low dust and superior clumping for indoor cats.</p>
+          <div class="price">Rs. 1,200</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1548997444-0b09f1ec3f44?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Dental Chews</h4>
+          <p class="muted">Support oral health and fresh breath.</p>
+          <div class="price">Rs. 650</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Soft Cat Bed</h4>
+          <p class="muted">Warm, washable, cozy naps guaranteed.</p>
+          <div class="price">Rs. 2,100</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1507149833265-60c372daea22?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Harness & Lead</h4>
+          <p class="muted">Adjustable, reflective, comfortable for walks.</p>
+          <div class="price">Rs. 900</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Small Pet Cage</h4>
+          <p class="muted">Spacious cage for rabbits and guinea pigs.</p>
+          <div class="price">Rs. 6,800</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Flea Prevention</h4>
+          <p class="muted">Topical drops for monthly protection.</p>
+          <div class="price">Rs. 1,800</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1546525848-3ce03ca516f6?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Kitten Starter Pack</h4>
+          <p class="muted">Food, tray and starter guide.</p>
+          <div class="price">Rs. 3,200</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>First Aid Kit</h4>
+          <p class="muted">Essential supplies for minor emergencies.</p>
+          <div class="price">Rs. 1,350</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Calming Coat</h4>
+          <p class="muted">Gentle pressure wrap for anxious pets.</p>
+          <div class="price">Rs. 2,400</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1525253086316-d0c936c814f8?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Grooming Clippers</h4>
+          <p class="muted">Quiet motor for home grooming.</p>
+          <div class="price">Rs. 3,900</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Puppy Training Pads</h4>
+          <p class="muted">High absorbency & leak-proof.</p>
+          <div class="price">Rs. 850</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Vitamins & Supplements</h4>
+          <p class="muted">Support growth and recovery.</p>
+          <div class="price">Rs. 1,150</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1558944351-c3a0d6ae1b19?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Travel Carrier</h4>
+          <p class="muted">Comfortable, airline-friendly.</p>
+          <div class="price">Rs. 5,600</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1525253086316-d0c936c814f8?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Ear Cleaning Solution</h4>
+          <p class="muted">Gentle formula for routine care.</p>
+          <div class="price">Rs. 420</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>LED Pet Collar</h4>
+          <p class="muted">USB rechargeable for night safety.</p>
+          <div class="price">Rs. 1,050</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Senior Joint Care</h4>
+          <p class="muted">Joint support chews for mobility.</p>
+          <div class="price">Rs. 2,300</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Behavior Training Book</h4>
+          <p class="muted">Expert tips and plans.</p>
+          <div class="price">Rs. 650</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Automatic Water Fountain</h4>
+          <p class="muted">Keeps water circulating & fresh.</p>
+          <div class="price">Rs. 4,200</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1541939012-5f6a831d3d7f?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Interactive Cat Toy</h4>
+          <p class="muted">Keeps cats active & curious.</p>
+          <div class="price">Rs. 750</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Portable Food Dispenser</h4>
+          <p class="muted">Easy feeding on walks.</p>
+          <div class="price">Rs. 490</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1548997444-0b09f1ec3f44?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Therapeutic Shampoo</h4>
+          <p class="muted">Dermatologist-recommended.</p>
+          <div class="price">Rs. 370</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1558944351-c3a0d6ae1b19?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Microchip Implant</h4>
+          <p class="muted">Permanent ID and registration.</p>
+          <div class="price">Rs. 1,800</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop" alt="">
+          <h4>Nutrition Consultation</h4>
+          <p class="muted">Personalized diet plan for pet health.</p>
+          <div class="price">From Rs. 1,200</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><div class="muted">© 2025 MoboVet</div></div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

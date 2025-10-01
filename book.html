@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Book Appointment - MoboVet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="topbar container">
+      <div class="brand"><div class="logo">MV</div><div><div class="site-name">MoboVet</div><div class="tag">Compassionate care for every paw</div></div></div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <div class="dropdown"><a href="services.html">Services ▾</a>
+          <div class="menu"><a href="emergency.html">Emergency Care</a><a href="book.html">Book an Appointment</a><a href="essentials.html">Pet Essentials</a></div>
+        </div>
+        <a href="mission.html">Our Mission</a>
+        <a href="team.html">Our Team</a>
+        <a href="about.html">About Us</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center"><button class="hamburger" onclick="toggleNav()">☰</button><button class="btn ghost" id="openLoginBtn">Login</button><a class="btn" href="book.html">Book Now</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="book">
+      <h1>Book an Appointment</h1>
+      <div class="muted">Schedule a wellness exam, vaccination, or specialist consult.</div>
+      <div style="height:12px"></div>
+
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <div style="flex:1;min-width:320px" class="hero-card">
+          <form id="appointmentForm" class="form-grid">
+            <input class="input" id="ownerName" placeholder="Owner name" required>
+            <input class="input" id="petName" placeholder="Pet name" required>
+            <select class="input" id="petType" required>
+              <option value="">Select pet type</option>
+              <option>Dog</option>
+              <option>Cat</option>
+              <option>Small Mammal</option>
+              <option>Bird</option>
+            </select>
+            <input class="input" id="date" type="date" required>
+            <textarea id="notes" class="input" placeholder="Notes or symptoms" style="grid-column:1/-1"></textarea>
+            <div style="grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+              <button class="btn" type="submit">Request Appointment</button>
+              <button class="btn ghost" type="reset">Reset</button>
+            </div>
+            <div id="appointmentMsg" class="muted" style="grid-column:1/-1;margin-top:8px"></div>
+          </form>
+        </div>
+
+        <div style="width:360px;min-width:260px" class="hero-card">
+          <h4 style="margin-top:0">Appointment types</h4>
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>Wellness exam</li>
+            <li>Vaccination</li>
+            <li>Dental</li>
+            <li>Behaviour consult</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><div class="muted">© 2025 MoboVet</div></div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

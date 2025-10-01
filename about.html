@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us - MoboVet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="topbar container">
+      <div class="brand"><div class="logo">MV</div><div><div class="site-name">MoboVet</div><div class="tag">Compassionate care for every paw</div></div></div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <div class="dropdown"><a href="services.html">Services ▾</a>
+          <div class="menu"><a href="emergency.html">Emergency Care</a><a href="book.html">Book an Appointment</a><a href="essentials.html">Pet Essentials</a></div>
+        </div>
+        <a href="mission.html">Our Mission</a>
+        <a href="team.html">Our Team</a>
+        <a href="about.html">About Us</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center"><button class="hamburger" onclick="toggleNav()">☰</button><button class="btn ghost" id="openLoginBtn">Login</button><a class="btn" href="book.html">Book Now</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section style="padding-top:28px">
+      <h1>About MoboVet</h1>
+      <div class="muted">MoboVet blends clinical excellence with kindness to care for pets and support owners.</div>
+      <div style="height:16px"></div>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start">
+        <div>
+          <div class="hero-card" style="padding:20px">
+            <h2 style="margin-top:0">Our story</h2>
+            <p class="muted">MoboVet was founded by veterinarians and animal lovers to create a clinic where expertise and empathy meet. We grew from a small practice into a full-service clinic while keeping patient comfort central.</p>
+
+            <h3 style="margin-top:14px">Philosophy of care</h3>
+            <p class="muted">Prevention, partnership, personalization — we focus on preventing disease, working with owners, and tailoring care to each pet.</p>
+
+            <h3 style="margin-top:14px">Community & outreach</h3>
+            <p class="muted">Workshops, shelter partnerships, low-cost spay/neuter days, and educational outreach to strengthen our community.</p>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="hero-card" style="display:flex;gap:14px;align-items:center;padding:14px">
+            <img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?q=80&w=400&auto=format&fit=crop" alt="clinic friendly staff" style="width:180px;height:120px;object-fit:cover;border-radius:10px">
+            <div>
+              <strong>History</strong>
+              <div class="muted" style="margin-top:6px">Founded in 2016, MoboVet has expanded services while keeping patient comfort and owner education at the centre.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside>
+          <div class="hero-card" style="padding:18px">
+            <strong style="display:block;margin-bottom:8px">Facility & amenities</strong>
+            <ul style="margin:0 0 0 18px;color:var(--muted)">
+              <li>Separate cat and dog comfort rooms</li>
+              <li>Isolation suite for infectious cases</li>
+              <li>Onsite pharmacy and lab</li>
+              <li>Rehabilitation room</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><div class="muted">© 2025 MoboVet</div></div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

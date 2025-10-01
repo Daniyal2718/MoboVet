@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact - MoboVet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="topbar container">
+      <div class="brand"><div class="logo">MV</div><div><div class="site-name">MoboVet</div><div class="tag">Compassionate care for every paw</div></div></div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <div class="dropdown"><a href="services.html">Services ▾</a>
+          <div class="menu"><a href="emergency.html">Emergency Care</a><a href="book.html">Book an Appointment</a><a href="essentials.html">Pet Essentials</a></div>
+        </div>
+        <a href="mission.html">Our Mission</a>
+        <a href="team.html">Our Team</a>
+        <a href="about.html">About Us</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center"><button class="hamburger" onclick="toggleNav()">☰</button><button class="btn ghost" id="openLoginBtn">Login</button><a class="btn" href="book.html">Book Now</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h1>Contact Us</h1>
+      <div class="muted">Reach out for questions, appointments, partnerships, or community programs.</div>
+      <div style="height:12px"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+        <div>
+          <form id="contactForm" class="hero-card">
+            <input class="input" id="cName" placeholder="Your name" required>
+            <div style="height:8px"></div>
+            <input class="input" id="cEmail" type="email" placeholder="Email" required>
+            <div style="height:8px"></div>
+            <input class="input" id="cSubject" placeholder="Subject">
+            <div style="height:8px"></div>
+            <textarea id="cMessage" class="input" placeholder="Message" required></textarea>
+            <div style="height:10px"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="muted small">Or call: <strong style="color:var(--tan)">+92 300 000 0000</strong></div>
+              <button class="btn" type="submit">Send Message</button>
+            </div>
+            <div id="contactMsg" class="small muted" style="margin-top:10px"></div>
+          </form>
+        </div>
+
+        <div>
+          <div class="hero-card">
+            <strong>Location</strong>
+            <div class="muted">Karachi, Pakistan • Visit us during clinic hours</div>
+            <div style="height:10px"></div>
+            <div class="map">Map placeholder</div>
+            <div style="height:10px"></div>
+            <strong>Follow</strong>
+            <div style="height:8px"></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn ghost">Facebook</button>
+              <button class="btn ghost">Instagram</button>
+              <button class="btn ghost">YouTube</button>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="hero-card">
+            <strong>Clinic Hours</strong>
+            <div class="muted">Mon–Sat 8:00–18:00 • Emergency 24/7</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><div class="muted">© 2025 MoboVet</div></div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
