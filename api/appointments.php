@@ -90,6 +90,9 @@ function handlePutRequest($action) {
         case 'update':
             updateAppointment();
             break;
+        case 'update-status':
+            updateAppointmentStatus();
+            break;
         default:
             http_response_code(400);
             echo json_encode(['error' => 'Invalid action']);
@@ -321,8 +324,17 @@ function bookAppointment() {
             
             // Log activity
             logActivity($_SESSION['client_id'], 'appointment_booked', "Appointment {$reference} booked for {$date} at {$time}");
-            
-            // In a real application, you would send confirmation email/SMS here
+
+            // Send confirmation to user
+            $user = getCurrentUser();
+            $confirmationMessage = "Your appointment for {$appointment['pet_name']} has been booked successfully. Reference: {$reference}, Date: {$date}, Time: " . date('g:i A', strtotime($time));
+            sendEmail($user['email'], "Appointment Confirmation - {$reference}", $confirmationMessage);
+            sendSMS($user['email'], $confirmationMessage); // Note: using email as phone for demo
+
+            // Send admin notification
+            $adminMessage = "New appointment booked: {$reference} for {$appointment['pet_name']} on {$date} at " . date('g:i A', strtotime($time)) . ". Client: {$user['name']}";
+            sendEmail('admin@mobovet.com', "New Appointment Notification - {$reference}", $adminMessage);
+            sendSMS('admin@mobovet.com', $adminMessage); // Note: using email as phone for demo
             
             echo json_encode([
                 'success' => true,
@@ -653,6 +665,101 @@ function rescheduleAppointment() {
         
     } catch (PDOException $e) {
         error_log("Reschedule appointment error: " . $e->getMessage());
+        http_response_code(500);
+        echo json_encode(['error' => 'Database error occurred']);
+    }
+}
+
+function updateAppointmentStatus() {
+    // This function is for admin use to approve/reject appointments
+    // In a real application, this would require admin authentication
+
+    $input = json_decode(file_get_contents('php://input'), true);
+
+    $appointmentId = $input['appointment_id'] ?? '';
+    $newStatus = $input['status'] ?? '';
+
+    if (empty($appointmentId) || empty($newStatus)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Appointment ID and status are required']);
+        return;
+    }
+
+    // Validate status
+    $validStatuses = ['scheduled', 'confirmed', 'completed', 'cancelled', 'no_show'];
+    if (!in_array($newStatus, $validStatuses)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Invalid status']);
+        return;
+    }
+
+    $pdo = getDBConnection();
+    if (!$pdo) {
+        http_response_code(500);
+        echo json_encode(['error' => 'Database connection failed']);
+        return;
+    }
+
+    try {
+        // Get appointment details for notification
+        $stmt = $pdo->prepare("
+            SELECT a.id, a.reference_number, a.appointment_date, a.appointment_time,
+                   p.name as pet_name, u.first_name, u.last_name, u.email, u.phone
+            FROM appointments a
+            JOIN pets p ON a.pet_id = p.id
+            JOIN users u ON p.owner_id = u.id
+            WHERE a.id = ?
+        ");
+        $stmt->execute([$appointmentId]);
+        $appointment = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$appointment) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Appointment not found']);
+            return;
+        }
+
+        // Update appointment status
+        $stmt = $pdo->prepare("UPDATE appointments SET status = ?, updated_at = NOW() WHERE id = ?");
+        $result = $stmt->execute([$newStatus, $appointmentId]);
+
+        if ($result) {
+            // Send notification to user
+            $userName = $appointment['first_name'] . ' ' . $appointment['last_name'];
+            $userEmail = $appointment['email'];
+            $userPhone = $appointment['phone'];
+            $reference = $appointment['reference_number'];
+            $date = $appointment['appointment_date'];
+            $time = date('g:i A', strtotime($appointment['appointment_time']));
+
+            $subject = "Appointment Status Update - {$reference}";
+            $message = "Dear {$userName},\n\n";
+            $message .= "Your appointment ({$reference}) for {$appointment['pet_name']} on {$date} at {$time} has been {$newStatus}.\n\n";
+
+            if ($newStatus === 'confirmed') {
+                $message .= "Please arrive 15 minutes early for check-in.\n\n";
+            } elseif ($newStatus === 'cancelled') {
+                $message .= "If you need to reschedule, please contact us.\n\n";
+            }
+
+            $message .= "Thank you for choosing MoboVet!\n\n";
+            $message .= "Best regards,\nMoboVet Team";
+
+            sendEmail($userEmail, $subject, nl2br($message));
+            sendSMS($userPhone, "Your appointment {$reference} has been {$newStatus}.");
+
+            echo json_encode([
+                'success' => true,
+                'message' => 'Appointment status updated successfully',
+                'new_status' => $newStatus
+            ]);
+        } else {
+            http_response_code(500);
+            echo json_encode(['error' => 'Failed to update appointment status']);
+        }
+
+    } catch (PDOException $e) {
+        error_log("Update appointment status error: " . $e->getMessage());
         http_response_code(500);
         echo json_encode(['error' => 'Database error occurred']);
     }
